@@ -18,6 +18,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
+from .const import PRICE_PER_M3_PRECISION, STANDING_CHARGE_PRECISION
 from .coordinator import WaternetCoordinator
 
 
@@ -42,7 +43,7 @@ SENSORS = (
         translation_key="price_per_m3",
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement=f"{CURRENCY_EURO}/{UnitOfVolume.CUBIC_METERS}",
-        suggested_display_precision=4,
+        suggested_display_precision=PRICE_PER_M3_PRECISION,
         value_fn=lambda c: c.data.price_per_m3 if c.data else None,
     ),
     WaternetSensorEntityDescription(
@@ -50,7 +51,7 @@ SENSORS = (
         translation_key="standing_charge",
         state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement=f"{CURRENCY_EURO}/year",
-        suggested_display_precision=2,
+        suggested_display_precision=STANDING_CHARGE_PRECISION,
         value_fn=lambda c: c.data.standing_charge_incl_vat if c.data else None,
     ),
     WaternetSensorEntityDescription(

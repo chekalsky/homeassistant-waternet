@@ -2,15 +2,15 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Any
-import re
 
 TARIFF_URL = (
     "https://www.waternet.nl/service-en-contact/drinkwater/kosten/met-watermeter/"
 )
 USER_AGENT = (
-    "HomeAssistant-Waternet/0.1.0 (+https://github.com/chekalsky/homeassistant-waternet)"
+    "HomeAssistant-Waternet/0.2.0 (+https://github.com/chekalsky/homeassistant-waternet)"
 )
 
 _YEAR = re.compile(r"Wat betaalt u in (\d{4})", re.IGNORECASE)

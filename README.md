@@ -29,6 +29,20 @@ the first 300 m³/year under Dutch law; a normal household stays under that.
 
 2026 example: `(1.18 + 0.437) × 1.09 / 1000 = €0.001763 / L`, vaste kosten `90.55 × 1.09 = €98.70 / year`.
 
+## Price change notifications
+
+When the daily check detects a change in the price per m³ or the annual standing
+charge, Waternet posts one persistent notification in Home Assistant. It shows
+the old and new amounts including VAT and links to the Waternet rates page.
+
+The first successful check records the prices silently. Home Assistant remembers
+them across restarts. A failed check or a new tariff year with unchanged prices
+won’t trigger an alert.
+
+For phone alerts, use a **Persistent notification** automation trigger with
+ID `waternet_price_change` and update types `added` and `updated`. Send
+`{{ trigger.notification.message }}` to your phone using its notify action.
+
 ## Install via HACS
 
 1. HACS → Integrations → ⋮ → Custom repositories
